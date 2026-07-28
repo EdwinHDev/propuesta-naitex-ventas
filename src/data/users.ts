@@ -1,0 +1,93 @@
+import { MockUser } from '@/types/auth';
+
+export const users: MockUser[] = [
+  // ✅ VENTAS DEPARTMENT (dept-2) — access granted
+  {
+    id: 'user-2',
+    firstName: 'Luisa',
+    lastName: 'Guerrero',
+    identity: 'V-15.678.234',
+    email: 'luisa.guerrero@naitex.com.ve',
+    phone: '0424-567-8901',
+    address: 'Urb. La Trinidad, Caracas',
+    sex: 'F',
+    birthDate: '1985-07-22',
+    roleId: 'role-vendedor',
+    departmentId: 'dept-2',
+    branchId: 'branch-1',
+    status: 'active',
+    createdAt: '2022-01-20T08:00:00Z',
+    password: 'ventas123',
+  },
+  {
+    id: 'user-4',
+    firstName: 'Ana',
+    lastName: 'Martínez',
+    identity: 'V-18.901.234',
+    email: 'ana.martinez@naitex.com.ve',
+    phone: '0416-890-1234',
+    sex: 'F',
+    birthDate: '1992-04-18',
+    roleId: 'role-vendedor',
+    departmentId: 'dept-2',
+    branchId: 'branch-1',
+    status: 'active',
+    createdAt: '2022-03-01T08:00:00Z',
+    password: 'ventas456',
+  },
+  {
+    id: 'user-5',
+    firstName: 'María',
+    lastName: 'Rodríguez',
+    identity: 'V-14.567.890',
+    email: 'maria.rodriguez@naitex.com.ve',
+    phone: '0241-567-8902',
+    address: 'Urb. El Viñedo, Valencia',
+    sex: 'F',
+    birthDate: '1980-09-25',
+    roleId: 'role-vendedor',
+    departmentId: 'dept-2',
+    branchId: 'branch-2',
+    status: 'active',
+    createdAt: '2022-06-01T08:00:00Z',
+    password: 'ventas789',
+  },
+  // ❌ OTHER DEPARTMENTS — access denied
+  {
+    id: 'user-1',
+    firstName: 'Carlos',
+    lastName: 'Méndez',
+    identity: 'V-12.345.678',
+    email: 'admin@naitex.com.ve',
+    phone: '0414-123-4567',
+    address: 'Av. Principal de La Castellana, Caracas',
+    sex: 'M',
+    birthDate: '1978-03-15',
+    roleId: 'role-admin',
+    departmentId: 'dept-1', // Gerencia General
+    branchId: 'branch-1',
+    status: 'active',
+    createdAt: '2022-01-15T08:00:00Z',
+    password: 'admin123',
+  },
+  {
+    id: 'user-3',
+    firstName: 'Pedro',
+    lastName: 'García',
+    identity: 'V-11.234.567',
+    email: 'pedro.garcia@naitex.com.ve',
+    phone: '0412-345-6789',
+    sex: 'M',
+    birthDate: '1972-11-08',
+    roleId: 'role-finanzas',
+    departmentId: 'dept-3', // Administración y Finanzas
+    branchId: 'branch-1',
+    status: 'active',
+    createdAt: '2022-01-20T08:00:00Z',
+    password: 'finanzas123',
+  },
+];
+
+export function getUserByEmail(email: string): MockUser | undefined {
+  return users.find(u => u.email === email);
+}
